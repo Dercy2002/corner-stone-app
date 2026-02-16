@@ -1,0 +1,58 @@
+# Uncomment this line to define a global platform for your project
+# platform :ios, '12.0'
+
+# CocoaPods analytics sends network requests to Google Analytics.
+# To disable this, comment out the following line.
+# ENV['COCOAPODS_DISABLE_STATS'] = 'true'
+
+def parse_KV_file(file, separator)
+  file_abs_path = File.expand_path(file)
+  if !File.exists? file_abs_path
+    return [];
+  end
+  generated_pod_data = []
+  skip_line_start_symbols = ["#", "/"]
+  File.foreach(file_abs_path) { |line|
+    next if skip_line_start_symbols.any? { |symbol| line.start_with?(symbol) }
+    plugin = line.split(pattern=separator)
+    if plugin.length == 2
+      podname = plugin[0].strip()
+      path = plugin[1].strip()
+      generated_pod_data << {name: podname, path: path}
+    else
+      puts "Invalid plugin specification: #{line}"
+    end
+  }
+  generated_pod_data
+end
+
+target 'Runner' do
+  use_frameworks!
+  use_modular_headers!
+
+  # Flutter Pods
+  generated_pods = parse_KV_file("../.flutter-plugins-dependencies", "=")
+  generated_pods.each do |pod|
+    if pod[:name] == 'flutter-firestore'
+      pod pod[:name], :path => File.join(File.expand_path('..'), pod[:path])
+    else
+      pod pod[:name], :path => File.join(File.expand_path('..'), pod[:path])
+    end
+  end
+
+  # Firebase Pods
+  pod 'Firebase/Core'
+  pod 'Firebase/Firestore'
+  pod 'Firebase/Storage'
+
+  # Pods for Runner
+end
+
+# Prevents CocoaPods from embedding a second copy of the Flutter framework
+post_install do |installer|
+  installer.pods_project.targets.each do |target|
+    target.build_configurations.each do |config|
+      config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '12.0'
+    end
+  end
+end

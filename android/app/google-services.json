@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "51316506425",
+    "project_id": "choral-app-4fb41",
+    "storage_bucket": "choral-app-4fb41.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:51316506425:android:2946e99c5c7c3dc052b2e8",
+        "android_client_info": {
+          "package_name": "com.example.choral_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyABI8O5nOA9F1fpxxNZMShk8MdntCpAEOs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

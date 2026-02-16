@@ -1,0 +1,56 @@
+name: corner_stone_app
+description: "Application du choral Corner Stone avec paroles, audio et photos."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.10.7
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  sqflite: ^2.3.0
+  audioplayers: ^6.0.0
+  cached_network_image: ^3.3.1
+  http: ^1.2.0
+  image_picker: ^1.0.4
+  share_plus: ^7.2.1
+  shared_preferences: ^2.2.2
+  provider: ^6.1.1
+  url_launcher: ^6.2.1
+  firebase_core: ^2.32.0
+  cloud_firestore: ^4.17.5
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.13.1
+  flutter_native_splash: ^2.3.6
+
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: assets/icon/app_icon.png
+  adaptive_icon_background: "#FFFFFF"
+  adaptive_icon_foreground: assets/icon/app_icon_foreground.png
+  remove_alpha_ios: true
+
+flutter_native_splash:
+  color: "#0D47A1"
+  color_dark: "#000000"
+  image: assets/splash/splash_logo.png
+  image_dark: assets/splash/splash_logo_dark.png
+  android: true
+  ios: true
+  web: false
+
+flutter:
+  uses-material-design: true
+  
+  assets:
+    - assets/images/
+    - assets/icon/
+    - assets/splash/
